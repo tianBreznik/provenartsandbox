@@ -1,11 +1,11 @@
 {
     "key": "group_6b1006dfdf25d",
-    "title": "raziskovalni_rezultati",
+    "title": "research_result",
     "fields": [
         {
             "key": "field_6b1006e01af36",
             "label": "avtor",
-            "name": "avtor",
+            "name": "author",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -16,7 +16,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Renata",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -26,7 +26,7 @@
         {
             "key": "field_6b1006f61af37",
             "label": "opis",
-            "name": "opis",
+            "name": "description",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -37,7 +37,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "kratek opis dela",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -47,7 +47,7 @@
         {
             "key": "field_6b10070e1af38",
             "label": "navedek",
-            "name": "navedek",
+            "name": "quote",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -58,7 +58,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "navedek v uradnih virih",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -73,67 +73,73 @@
             "type": "url",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6b113f8499471",
+                        "operator": "==empty"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
                 "id": ""
             },
-            "default_value": "url na pdf vir",
+            "default_value": "",
             "allow_in_bindings": 0,
             "placeholder": ""
         },
         {
-            "key": "field_6b10076d1af3b",
-            "label": "vir url",
-            "name": "vir_url",
+            "key": "field_6b113f8499471",
+            "label": "pdf datoteka",
+            "name": "pdf_upload",
             "aria-label": "",
-            "type": "text",
+            "type": "file",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6b10073e1af39",
+                        "operator": "==empty"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
                 "id": ""
             },
-            "default_value": "url na uradni vir",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_6b1007651af3a",
-            "label": "slika dela",
-            "name": "slika_dela",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "url",
-            "library": "uploadedTo",
-            "min_width": "",
-            "min_height": "",
+            "return_format": "array",
+            "library": "all",
             "min_size": "",
-            "max_width": "",
-            "max_height": "",
             "max_size": "",
             "mime_types": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6b10076d1af3b",
+            "label": "vir url",
+            "name": "source_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
             "allow_in_bindings": 0,
-            "preview_size": "medium"
+            "placeholder": ""
         },
         {
             "key": "field_6b1032aa348e4",
             "label": "vrsta raziskave",
-            "name": "vrsta_raziskave",
+            "name": "research_category",
             "aria-label": "",
             "type": "taxonomy",
             "instructions": "",
@@ -162,7 +168,7 @@
             {
                 "param": "post_type",
                 "operator": "==",
-                "value": "post"
+                "value": "research_result"
             }
         ]
     ],
@@ -178,5 +184,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796223679
+    "modified": 1796292572
 }

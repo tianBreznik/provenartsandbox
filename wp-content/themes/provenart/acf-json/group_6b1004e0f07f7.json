@@ -1,11 +1,11 @@
 {
     "key": "group_6b1004e0f07f7",
-    "title": "umetnine_inv",
+    "title": "artworks_inv",
     "fields": [
         {
             "key": "field_6b1004e2a1fa8",
             "label": "invent. št. FZC",
-            "name": "invent_st",
+            "name": "inv_nr_fzc",
             "aria-label": "",
             "type": "number",
             "instructions": "",
@@ -28,7 +28,7 @@
         {
             "key": "field_6b100514a1faa",
             "label": "opis",
-            "name": "opis",
+            "name": "description",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -49,7 +49,7 @@
         {
             "key": "field_6b100525a1fab",
             "label": "avtor",
-            "name": "avtor",
+            "name": "author",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -70,7 +70,7 @@
         {
             "key": "field_6b100530a1fac",
             "label": "mere",
-            "name": "mere",
+            "name": "measurements",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -91,7 +91,7 @@
         {
             "key": "field_6b100539a1fad",
             "label": "datacija",
-            "name": "datacija",
+            "name": "dating",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -112,7 +112,7 @@
         {
             "key": "field_6b100548a1fae",
             "label": "nekdanji lastnik",
-            "name": "nekdanji_lastnik",
+            "name": "former_owner",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -133,7 +133,7 @@
         {
             "key": "field_6b1127624f9bf",
             "label": "objavljeno",
-            "name": "objavljeno",
+            "name": "publishable",
             "aria-label": "",
             "type": "true_false",
             "instructions": "",
@@ -150,6 +150,31 @@
             "ui": 0,
             "ui_on_text": "",
             "ui_off_text": ""
+        },
+        {
+            "key": "field_6b114119d9a56",
+            "label": "povezava na objavo",
+            "name": "link_to_post",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6b1127624f9bf",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -157,7 +182,7 @@
             {
                 "param": "post_type",
                 "operator": "==",
-                "value": "umetnina"
+                "value": "artwork"
             }
         ]
     ],
@@ -173,5 +198,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796286494
+    "modified": 1796292966
 }

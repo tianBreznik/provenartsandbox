@@ -1,11 +1,11 @@
 {
     "key": "group_6b0fff057d6f0",
-    "title": "umetnine_fzc",
+    "title": "artworks_fzc",
     "fields": [
         {
             "key": "field_6b0fff06c4dcc",
             "label": "inv. št. FZC",
-            "name": "inv_st_fzc",
+            "name": "inv_nr_fzc",
             "aria-label": "",
             "type": "number",
             "instructions": "",
@@ -28,7 +28,7 @@
         {
             "key": "field_6b10016dc4dcd",
             "label": "zap. št. Stele",
-            "name": "zap_st_stele",
+            "name": "zap_nr",
             "aria-label": "",
             "type": "number",
             "instructions": "",
@@ -51,7 +51,7 @@
         {
             "key": "field_6b10018ec4dce",
             "label": "opis - ključne besede",
-            "name": "opis_-_kljucne_besede",
+            "name": "description_n_keywords",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -62,7 +62,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "ključne besede",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -72,7 +72,7 @@
         {
             "key": "field_6b1001a9c4dcf",
             "label": "avtor",
-            "name": "avtor",
+            "name": "author",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -83,7 +83,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Foo Fum",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -93,7 +93,7 @@
         {
             "key": "field_6b1001bdc4dd0",
             "label": "datacija",
-            "name": "datacija",
+            "name": "dating",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -104,7 +104,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "okolí leta 0",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -114,7 +114,7 @@
         {
             "key": "field_6b1001cfc4dd1",
             "label": "mere v virih",
-            "name": "mere_v_virih",
+            "name": "source_measurements",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -125,7 +125,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "4x4",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -135,7 +135,7 @@
         {
             "key": "field_6b1001eb9965d",
             "label": "dejanske mere",
-            "name": "dejanske_mere",
+            "name": "actual_measurements",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -146,7 +146,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "8x8",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -219,7 +219,7 @@
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "iconography",
+            "taxonomy": "category",
             "add_term": 1,
             "save_terms": 0,
             "load_terms": 0,
@@ -234,7 +234,7 @@
         {
             "key": "field_6b10022e99661",
             "label": "stanje ohranjenosti v času hrambe v FZC",
-            "name": "stanje_ohranjenosti_v_casu_hrambe_v_fzc",
+            "name": "condition_during_storage",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -245,7 +245,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "dobro",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -255,7 +255,7 @@
         {
             "key": "field_6b10024f99662",
             "label": "nekdanji lastniki",
-            "name": "nekdanji_lastniki",
+            "name": "former_owners",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -266,7 +266,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "Janez",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -276,7 +276,28 @@
         {
             "key": "field_6b10028699663",
             "label": "nekdanje hranišče",
-            "name": "nekdanje_hranisce",
+            "name": "former_storage",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6b10029399664",
+            "label": "FZC skladišče",
+            "name": "fzc_storage",
             "aria-label": "",
             "type": "taxonomy",
             "instructions": "",
@@ -287,7 +308,7 @@
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "previous_storage",
+            "taxonomy": "fzc_storage",
             "add_term": 1,
             "save_terms": 0,
             "load_terms": 0,
@@ -300,32 +321,11 @@
             "bidirectional_target": []
         },
         {
-            "key": "field_6b10029399664",
-            "label": "FZC skladišče",
-            "name": "fzc_skladisce",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "cukrarna",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_6b1002a799665",
             "label": "namenjeno za",
-            "name": "namenjeno_za",
+            "name": "meant_for",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -334,19 +334,24 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "galerija",
-            "maxlength": "",
+            "taxonomy": "meant_for",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b1002b499666",
             "label": "oddano za",
-            "name": "oddano_za",
+            "name": "submitted_for",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -355,17 +360,22 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "muzej",
-            "maxlength": "",
+            "taxonomy": "submited_for",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b1002c199667",
             "label": "namembnost po 1945",
-            "name": "namembnost_po_1945",
+            "name": "intention_after_ww",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -376,7 +386,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "del muzejske zbirke",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -386,7 +396,7 @@
         {
             "key": "field_6b1002d599668",
             "label": "sedanje hranišče",
-            "name": "sedanje_hranisce",
+            "name": "current_storage",
             "aria-label": "",
             "type": "taxonomy",
             "instructions": "",
@@ -408,6 +418,105 @@
             "multiple": 0,
             "allow_null": 0,
             "bidirectional_target": []
+        },
+        {
+            "key": "field_6b11310506707",
+            "label": "literatura",
+            "name": "literature",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6b1131e7ba79f",
+            "label": "viri",
+            "name": "sources",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6b1131f7ba7a0",
+            "label": "spletni viri",
+            "name": "online_sources",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": "",
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6b11400b4e5f9",
+            "label": "zapiski",
+            "name": "notes_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_6b11406a2ce17",
+            "label": "poglej url",
+            "name": "check_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
         }
     ],
     "location": [
@@ -415,7 +524,7 @@
             {
                 "param": "post_type",
                 "operator": "==",
-                "value": "umetnina"
+                "value": "artwork"
             }
         ]
     ],
@@ -431,5 +540,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796222361
+    "modified": 1796292757
 }
