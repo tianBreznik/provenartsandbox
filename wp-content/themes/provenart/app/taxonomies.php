@@ -148,22 +148,5 @@ add_action('init', function() {
         ],
     ]);
 
-//    register_taxonomy('intended_for', ['umetnina'], [
-//        'labels' => [
-//            'name' => 'namenjeno za',
-//            'singular_name' => 'nekdanja hranišča',
-//            'menu_name' => 'nekdanja hranišča',
-//        ],
-//        'hierarchical' => true,
-//        'public' => true,
-//        'show_ui' => true,
-//        'show_in_rest' => false,
-//        'show_in_nav_menus' => false,
-//        'query_var' => true,
-//        'rewrite' => [
-//            'slug' => 'namenjeno_za',
-//            'with_front' => false,
-//        ],
-//    ]);
 
 });

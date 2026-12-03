@@ -1,4 +1,14 @@
 @import "tailwindcss" theme(static);
+
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-provenart-ink: oklch(0.22 0.02 260);
+  --color-provenart-muted: oklch(0.5 0.02 260);
+  --color-provenart-surface: oklch(0.29 0.089 139.974);
+  --color-artwork-link-bg: #bae388;
+  --color-artwork-link-border: #3c7c00;
+}

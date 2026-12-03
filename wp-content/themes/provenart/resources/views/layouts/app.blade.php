@@ -19,7 +19,7 @@
 
       @include('sections.header')
 
-      <main id="main" class="main">
+      <main id="main" class="main font-sans text-provenart-ink bg-white antialiased">
         @yield('content')
       </main>
 

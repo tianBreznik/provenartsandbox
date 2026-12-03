@@ -26,9 +26,9 @@
             "append": ""
         },
         {
-            "key": "field_6b100514a1faa",
-            "label": "opis",
-            "name": "description",
+            "key": "field_6b100525a1fab",
+            "label": "avtor",
+            "name": "author",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -47,9 +47,9 @@
             "append": ""
         },
         {
-            "key": "field_6b100525a1fab",
-            "label": "avtor",
-            "name": "author",
+            "key": "field_6b100514a1faa",
+            "label": "opis",
+            "name": "description",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -186,7 +186,7 @@
             }
         ]
     ],
-    "menu_order": 0,
+    "menu_order": 2,
     "position": "normal",
     "style": "default",
     "label_placement": "top",
@@ -198,5 +198,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796292966
+    "modified": 1796296029
 }

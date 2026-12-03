@@ -2,20 +2,6 @@
 
 namespace App;
 
-add_action('admin_init', function () {
-    $legacy = [
-        'umetnina' => 'artwork',
-        'raz_rezultat' => 'research_result',
-    ];
-
-    $requested = $_GET['post_type'] ?? '';
-
-    if ($requested && isset($legacy[$requested])) {
-        wp_safe_redirect(admin_url('edit.php?post_type=' . $legacy[$requested]));
-        exit;
-    }
-});
-
 add_action('init', function () {
     register_post_type('artwork', [
         'labels' => [
@@ -29,6 +15,7 @@ add_action('init', function () {
             'menu_name' => 'Umetnine',
         ],
         'public' => true,
+        'has_archive' => true,
         'supports' => ['title', 'editor', 'thumbnail'],
         'rewrite' => ['slug' => 'artwork'],
     ]);

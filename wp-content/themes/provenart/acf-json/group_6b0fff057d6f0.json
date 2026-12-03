@@ -3,29 +3,6 @@
     "title": "artworks_fzc",
     "fields": [
         {
-            "key": "field_6b0fff06c4dcc",
-            "label": "inv. št. FZC",
-            "name": "inv_nr_fzc",
-            "aria-label": "",
-            "type": "number",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": 0,
-            "min": "",
-            "max": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "step": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_6b10016dc4dcd",
             "label": "zap. št. Stele",
             "name": "zap_nr",
@@ -51,28 +28,7 @@
         {
             "key": "field_6b10018ec4dce",
             "label": "opis - ključne besede",
-            "name": "description_n_keywords",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_6b1001a9c4dcf",
-            "label": "avtor",
-            "name": "author",
+            "name": "description_keywords",
             "aria-label": "",
             "type": "text",
             "instructions": "",
@@ -219,7 +175,7 @@
                 "class": "",
                 "id": ""
             },
-            "taxonomy": "category",
+            "taxonomy": "iconography",
             "add_term": 1,
             "save_terms": 0,
             "load_terms": 0,
@@ -528,7 +484,7 @@
             }
         ]
     ],
-    "menu_order": 0,
+    "menu_order": 3,
     "position": "normal",
     "style": "default",
     "label_placement": "top",
@@ -540,5 +496,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796292757
+    "modified": 1796296590
 }
