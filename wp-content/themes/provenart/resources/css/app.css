@@ -12,3 +12,22 @@
   --color-artwork-link-bg: #bae388;
   --color-artwork-link-border: #3c7c00;
 }
+
+@layer components {
+  .artwork-archive-table {
+    border-collapse: collapse;
+  }
+
+  .artwork-archive-table th,
+  .artwork-archive-table td {
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid oklch(0.5 0.02 260 / 0.3);
+  }
+
+  .artwork-archive-table thead th {
+    font-weight: 500;
+    border-bottom: 1px solid oklch(0.5 0.02 260 / 0.3);
+  }
+}

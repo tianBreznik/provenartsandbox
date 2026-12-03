@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_6b1004e2a1fa8",
-            "label": "invent. št. FZC",
+            "label": "inventarna številka",
             "name": "inv_nr_fzc",
             "aria-label": "",
             "type": "number",
@@ -175,6 +175,27 @@
             },
             "return_format": "array",
             "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6b1178fc2cffa",
+            "label": "provenienca",
+            "name": "provenance",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -198,5 +219,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796296029
+    "modified": 1796307891
 }
