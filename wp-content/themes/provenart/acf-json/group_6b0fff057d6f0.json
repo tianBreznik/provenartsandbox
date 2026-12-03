@@ -156,9 +156,9 @@
         {
             "key": "field_6b1001f99965e",
             "label": "tehnika",
-            "name": "tehnika",
+            "name": "technique",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -167,19 +167,24 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "olje",
-            "maxlength": "",
+            "taxonomy": "technique",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b1002089965f",
             "label": "material",
             "name": "material",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -188,19 +193,24 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "les",
-            "maxlength": "",
+            "taxonomy": "material",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b10021999660",
             "label": "ikonografija",
-            "name": "ikonografija",
+            "name": "iconography",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -209,12 +219,17 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "pobožna",
-            "maxlength": "",
+            "taxonomy": "iconography",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b10022e99661",
@@ -263,7 +278,7 @@
             "label": "nekdanje hranišče",
             "name": "nekdanje_hranisce",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -272,12 +287,17 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "cerkev",
-            "maxlength": "",
+            "taxonomy": "previous_storage",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         },
         {
             "key": "field_6b10029399664",
@@ -368,7 +388,7 @@
             "label": "sedanje hranišče",
             "name": "sedanje_hranisce",
             "aria-label": "",
-            "type": "text",
+            "type": "taxonomy",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -377,12 +397,17 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "narodni muzej",
-            "maxlength": "",
+            "taxonomy": "current_storage",
+            "add_term": 1,
+            "save_terms": 0,
+            "load_terms": 0,
+            "return_format": "id",
+            "field_type": "checkbox",
             "allow_in_bindings": 0,
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
+            "bidirectional": 0,
+            "multiple": 0,
+            "allow_null": 0,
+            "bidirectional_target": []
         }
     ],
     "location": [
@@ -406,5 +431,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796211705
+    "modified": 1796222361
 }

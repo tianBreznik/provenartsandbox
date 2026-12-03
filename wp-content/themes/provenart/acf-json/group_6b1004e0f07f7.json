@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_6b1004e2a1fa8",
-            "label": "INVENT. ŠT.",
+            "label": "invent. št. FZC",
             "name": "invent_st",
             "aria-label": "",
             "type": "number",
@@ -27,7 +27,7 @@
         },
         {
             "key": "field_6b100514a1faa",
-            "label": "OPIS",
+            "label": "opis",
             "name": "opis",
             "aria-label": "",
             "type": "text",
@@ -39,7 +39,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "angelčki",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -48,7 +48,7 @@
         },
         {
             "key": "field_6b100525a1fab",
-            "label": "AVTOR",
+            "label": "avtor",
             "name": "avtor",
             "aria-label": "",
             "type": "text",
@@ -60,7 +60,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "janez",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -69,7 +69,7 @@
         },
         {
             "key": "field_6b100530a1fac",
-            "label": "MERE",
+            "label": "mere",
             "name": "mere",
             "aria-label": "",
             "type": "text",
@@ -81,7 +81,7 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "2X2",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
@@ -90,7 +90,7 @@
         },
         {
             "key": "field_6b100539a1fad",
-            "label": "DATACIJA",
+            "label": "datacija",
             "name": "datacija",
             "aria-label": "",
             "type": "text",
@@ -111,7 +111,7 @@
         },
         {
             "key": "field_6b100548a1fae",
-            "label": "NEKDANJI LASTNIK",
+            "label": "nekdanji lastnik",
             "name": "nekdanji_lastnik",
             "aria-label": "",
             "type": "text",
@@ -123,12 +123,33 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "rodbina Feliks",
+            "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6b1127624f9bf",
+            "label": "objavljeno",
+            "name": "objavljeno",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
         }
     ],
     "location": [
@@ -152,5 +173,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796212163
+    "modified": 1796286494
 }
