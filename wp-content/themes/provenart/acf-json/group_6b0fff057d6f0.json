@@ -1,6 +1,6 @@
 {
     "key": "group_6b0fff057d6f0",
-    "title": "artworks_fzc",
+    "title": "Podatki o Umetnini",
     "fields": [
         {
             "key": "field_6b10016dc4dcd",
@@ -496,5 +496,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796296590
+    "modified": 1796309634
 }

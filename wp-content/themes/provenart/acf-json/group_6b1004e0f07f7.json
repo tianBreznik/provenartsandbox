@@ -1,6 +1,6 @@
 {
     "key": "group_6b1004e0f07f7",
-    "title": "artworks_inv",
+    "title": "Inventarni Podatki",
     "fields": [
         {
             "key": "field_6b1004e2a1fa8",
@@ -152,31 +152,6 @@
             "ui_off_text": ""
         },
         {
-            "key": "field_6b114119d9a56",
-            "label": "povezava na objavo",
-            "name": "link_to_post",
-            "aria-label": "",
-            "type": "link",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": [
-                [
-                    {
-                        "field": "field_6b1127624f9bf",
-                        "operator": "==",
-                        "value": "1"
-                    }
-                ]
-            ],
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "array",
-            "allow_in_bindings": 0
-        },
-        {
             "key": "field_6b1178fc2cffa",
             "label": "provenienca",
             "name": "provenance",
@@ -219,5 +194,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796307891
+    "modified": 1796309655
 }

@@ -5,12 +5,15 @@
     </a>
   </td>
   <td class="tabular-nums align-top">{{ get_field('description') }}</td>
-  <td class="align-top break-words">
-    <a href="{{ get_permalink() }}" class="hover:text-provenart-muted font-medium">
-      {{ get_field('author') }}
-    </a>
-  </td>
+  <td class="align-top break-words">{{ get_field('author') }}</td>
   <td class="align-top break-words">{{ get_field('measurements') }}</td>
   <td class="align-top">{{ get_field('dating') }}</td>
-  <td class="align-top break-words">{{ get_field('provenance') }}</td>
+  <td class="align-top break-words">
+    <p>{{ get_field('provenance') }}</p>
+    @if (get_field('publishable'))
+      <a href="{{ get_permalink() }}" class="hover:text-provenart-muted shrink-0 rounded-lg bg-blue-950 px-3 py-1 text-xs font-medium text-amber-50">
+        Katalog
+      </a>
+    @endif
+  </td>
 </tr>

@@ -1,6 +1,6 @@
 {
     "key": "group_6b1006dfdf25d",
-    "title": "research_result",
+    "title": "Raziskovalni Rezultati",
     "fields": [
         {
             "key": "field_6b1006e01af36",
@@ -152,7 +152,7 @@
             },
             "taxonomy": "research_category",
             "add_term": 1,
-            "save_terms": 0,
+            "save_terms": 1,
             "load_terms": 0,
             "return_format": "id",
             "field_type": "checkbox",
@@ -184,5 +184,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796292572
+    "modified": 1796820721
 }

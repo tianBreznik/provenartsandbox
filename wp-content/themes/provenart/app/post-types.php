@@ -15,9 +15,9 @@ add_action('init', function () {
             'menu_name' => 'Umetnine',
         ],
         'public' => true,
-        'has_archive' => true,
+        'has_archive' => 'inventar',
         'supports' => ['title', 'editor', 'thumbnail'],
-        'rewrite' => ['slug' => 'artwork'],
+        'rewrite' => ['slug' => 'umetnina', 'with_front' => false],
     ]);
 
     register_post_type('research_result', [
@@ -32,7 +32,8 @@ add_action('init', function () {
             'menu_name' => 'Raziskovalni Rezultati',
         ],
         'public' => true,
+        'has_archive' => 'raziskovalni-rezultati',
         'supports' => ['title', 'editor', 'thumbnail'],
-        'rewrite' => ['slug' => 'research_results'],
+        'rewrite' => ['slug' => 'raziskovalni-rezultat', 'with_front' => false],
     ]);
 });
