@@ -16,13 +16,21 @@ add_filter('excerpt_more', function () {
 });
 
 /**
- * Taxonomies that can appear as inventar URL filters (from ACF taxonomy fields on artwork).
+ * Filter dropdowns for inventar: ACF taxonomy fields + terms used on published artworks.
  *
- * @return list<string>
+ * @return list<array{taxonomy: string, label: string, terms: list<\WP_Term>}>
  */
-function artwork_inventar_filter_taxonomies(): array
+function artwork_inventar_filter_fields(): array
 {
-    $taxonomies = [];
+    $artworkIds = get_posts([
+        'post_type' => 'artwork',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+        'no_found_rows' => true,
+    ]);
+
+    $fields = [];
 
     foreach (acf_get_field_groups(['post_type' => 'artwork']) as $group) {
         foreach (acf_get_fields($group['key']) ?: [] as $field) {
@@ -32,13 +40,42 @@ function artwork_inventar_filter_taxonomies(): array
 
             $taxonomy = $field['taxonomy'] ?? '';
 
-            if ($taxonomy !== '' && taxonomy_exists($taxonomy)) {
-                $taxonomies[] = $taxonomy;
+            if ($taxonomy === '' || ! taxonomy_exists($taxonomy) || isset($fields[$taxonomy])) {
+                continue;
             }
+
+            if ($artworkIds === []) {
+                continue;
+            }
+
+            $terms = wp_get_object_terms($artworkIds, $taxonomy, ['orderby' => 'name']);
+
+            if (is_wp_error($terms) || $terms === []) {
+                continue;
+            }
+
+            $unique = [];
+            foreach ($terms as $term) {
+                $unique[$term->term_id] = $term;
+            }
+
+            $fields[$taxonomy] = [
+                'taxonomy' => $taxonomy,
+                'label' => $field['label'] ?? $taxonomy,
+                'terms' => array_values($unique),
+            ];
         }
     }
 
-    return array_values(array_unique($taxonomies));
+    return array_values($fields);
+}
+
+/**
+ * @return list<string>
+ */
+function artwork_inventar_filter_taxonomies(): array
+{
+    return array_column(artwork_inventar_filter_fields(), 'taxonomy');
 }
 
 /**

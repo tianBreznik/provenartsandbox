@@ -47,13 +47,14 @@
           v Ljubljani, je osnovno in v slovenskem prostoru prvo digitalno orodje za raziskavo provenience
           in identitete premične umetnostne dediščine.
         </p>
-        <p class="mt-8">
-          <a
-            href="{{ esc_url(get_post_type_archive_link('research_result')) }}"
-            class="inline-flex rounded-lg border-2 px-3 py-1.5 text-sm font-medium hover:opacity-90"
-          >
-            Raziskovalni rezultati
-          </a>
-        </p>
   </div>
+@endsection
+
+@section('sidebar')
+  <a
+    href="{{ esc_url(get_post_type_archive_link('research_result')) }}"
+    class="inline-flex rounded-lg px-3 py-1.5 bg-black text-white text-sm font-medium hover:opacity-90"
+  >
+    Raziskovalni rezultati
+  </a>
 @endsection

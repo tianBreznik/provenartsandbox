@@ -1,13 +1,11 @@
-<nav class="research-category-filter" aria-label="Vrsta raziskave">
-  <h2 class="text-sm font-medium text-provenart-muted mb-3">Vrsta raziskave</h2>
-
-  <ul class="list-none m-0 p-0 space-y-2 text-sm text-provenart-ink">
+<nav class="research-category-filter rounded-lg px-6 py-8 bg-black w-2xs" aria-label="Vrsta raziskave">
+  <ul class="list-none m-0 p-0 space-y-2 text-xl text-white">
     <li>
       <a
         href="{{ esc_url(get_post_type_archive_link('research_result')) }}"
         @class(['font-semibold' => ! request()->query('research_category')])
       >
-        Vse
+        Vsi raziskovalni rezultati
       </a>
     </li>
 

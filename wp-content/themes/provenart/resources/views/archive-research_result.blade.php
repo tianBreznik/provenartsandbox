@@ -2,7 +2,6 @@
 
 @section('content')
   <div class="max-w-3xl mx-auto">
-{{--    @include('partials.page-header')--}}
     <h1>Raziskovalni Rezultati</h1>
     @if (! have_posts())
       <x-alert type="warning">
