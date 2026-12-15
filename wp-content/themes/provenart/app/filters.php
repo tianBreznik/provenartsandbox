@@ -16,66 +16,45 @@ add_filter('excerpt_more', function () {
 });
 
 /**
- * Filter dropdowns for inventar: ACF taxonomy fields + terms used on published artworks.
+ * Artwork taxonomies used for inventar filters and artwork_search term matching.
  *
- * @return list<array{taxonomy: string, label: string, terms: list<\WP_Term>}>
- */
-function artwork_inventar_filter_fields(): array
-{
-    $artworkIds = get_posts([
-        'post_type' => 'artwork',
-        'post_status' => 'publish',
-        'posts_per_page' => -1,
-        'fields' => 'ids',
-        'no_found_rows' => true,
-    ]);
-
-    $fields = [];
-
-    foreach (acf_get_field_groups(['post_type' => 'artwork']) as $group) {
-        foreach (acf_get_fields($group['key']) ?: [] as $field) {
-            if (($field['type'] ?? '') !== 'taxonomy') {
-                continue;
-            }
-
-            $taxonomy = $field['taxonomy'] ?? '';
-
-            if ($taxonomy === '' || ! taxonomy_exists($taxonomy) || isset($fields[$taxonomy])) {
-                continue;
-            }
-
-            if ($artworkIds === []) {
-                continue;
-            }
-
-            $terms = wp_get_object_terms($artworkIds, $taxonomy, ['orderby' => 'name']);
-
-            if (is_wp_error($terms) || $terms === []) {
-                continue;
-            }
-
-            $unique = [];
-            foreach ($terms as $term) {
-                $unique[$term->term_id] = $term;
-            }
-
-            $fields[$taxonomy] = [
-                'taxonomy' => $taxonomy,
-                'label' => $field['label'] ?? $taxonomy,
-                'terms' => array_values($unique),
-            ];
-        }
-    }
-
-    return array_values($fields);
-}
-
-/**
  * @return list<string>
  */
 function artwork_inventar_filter_taxonomies(): array
 {
-    return array_column(artwork_inventar_filter_fields(), 'taxonomy');
+    return get_object_taxonomies('artwork');
+}
+
+/**
+ * Inventar taxonomy filters: registered labels + non-empty terms (get_terms).
+ *
+ * @return list<array{taxonomy: string, label: string, terms: list<\WP_Term>}>
+ */
+function artwork_inventar_filters(): array
+{
+    $filters = [];
+
+    foreach (artwork_inventar_filter_taxonomies() as $taxonomy) {
+        $terms = get_terms([
+            'taxonomy' => $taxonomy,
+            'hide_empty' => true,
+            'orderby' => 'name',
+        ]);
+
+        if (is_wp_error($terms) || $terms === []) {
+            continue;
+        }
+
+        $object = get_taxonomy($taxonomy);
+
+        $filters[] = [
+            'taxonomy' => $taxonomy,
+            'label' => $object->labels->singular_name ?? $taxonomy,
+            'terms' => $terms,
+        ];
+    }
+
+    return $filters;
 }
 
 /**
@@ -85,55 +64,142 @@ function artwork_inventar_filter_taxonomies(): array
  */
 function artwork_inventar_selected_slugs(string $taxonomy): array
 {
-    if (! isset($_GET[$taxonomy])) {
+    $object = get_taxonomy($taxonomy);
+
+    if (! $object instanceof \WP_Taxonomy || ! $object->query_var) {
         return [];
     }
 
-    $raw = wp_unslash($_GET[$taxonomy]);
+    $key = is_string($object->query_var) ? $object->query_var : $taxonomy;
+
+    if (! isset($_GET[$key])) {
+        return [];
+    }
+
+    $raw = wp_unslash($_GET[$key]);
     $values = is_array($raw) ? $raw : [$raw];
 
     return array_values(array_filter(array_map('sanitize_title', $values)));
 }
 
 /**
- * WP_Query tax_query built from inventar query string.
- *
- * Multiple terms in one taxonomy: OR (IN). Multiple taxonomies: AND (relation)
+ * Inventar search string from ?artwork_search= (same param as the reference inventar UI).
+ */
+function artwork_inventar_search_from_request(): string
+{
+    if (! isset($_GET['artwork_search'])) {
+        return '';
+    }
+
+    return sanitize_text_field(wp_unslash((string) $_GET['artwork_search']));
+}
+
+/**
+ * Core WP_Query meta_query: OR match across inventar ACF meta keys (stored as post meta).
  *
  * @return list<array<string, mixed>>
  */
-function artwork_inventar_tax_query_from_request(): array
+function artwork_inventar_search_meta_query(string $search): array
 {
     $clauses = [];
 
-    foreach (artwork_inventar_filter_taxonomies() as $taxonomy) {
-        $slugs = artwork_inventar_selected_slugs($taxonomy);
-
-        if ($slugs === []) {
-            continue;
-        }
-
+    foreach (
+        [
+            'inv_nr_fzc',
+            'author',
+            'description',
+            'measurements',
+            'dating',
+            'former_owner',
+            'provenance',
+        ] as $key
+    ) {
         $clauses[] = [
+            'key' => $key,
+            'value' => $search,
+            'compare' => 'LIKE',
+        ];
+    }
+
+    return array_merge(['relation' => 'OR'], $clauses);
+}
+
+/**
+ * Published artwork IDs matching artwork_search (inventar meta OR assigned filter taxonomy terms).
+ *
+ * Uses WP_Query + get_terms(); main query uses post__in so meta matches OR term-name matches combine.
+ *
+ * @return list<int>
+ */
+function artwork_inventar_search_post_ids(string $search): array
+{
+    $ids = get_posts([
+        'post_type' => 'artwork',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+        'no_found_rows' => true,
+        'meta_query' => artwork_inventar_search_meta_query($search),
+    ]);
+
+    $taxonomies = artwork_inventar_filter_taxonomies();
+
+    if ($taxonomies === []) {
+        return array_map('intval', $ids);
+    }
+
+    $terms = get_terms([
+        'taxonomy' => $taxonomies,
+        'search' => $search,
+        'hide_empty' => true,
+    ]);
+
+    if (is_wp_error($terms) || $terms === []) {
+        return array_values(array_unique(array_map('intval', $ids)));
+    }
+
+    $by_taxonomy = [];
+
+    foreach ($terms as $term) {
+        $by_taxonomy[$term->taxonomy][] = (int) $term->term_id;
+    }
+
+    $tax_clauses = [];
+
+    foreach ($by_taxonomy as $taxonomy => $term_ids) {
+        $tax_clauses[] = [
             'taxonomy' => $taxonomy,
-            'field' => 'slug',
-            'terms' => $slugs,
+            'field' => 'term_id',
+            'terms' => $term_ids,
             'operator' => 'IN',
         ];
     }
 
-    if ($clauses === []) {
-        return [];
-    }
+    $tax_query = count($tax_clauses) > 1
+        ? array_merge(['relation' => 'OR'], $tax_clauses)
+        : $tax_clauses;
 
-    if (count($clauses) > 1) {
-        return array_merge(['relation' => 'AND'], $clauses);
-    }
+    $ids_from_terms = get_posts([
+        'post_type' => 'artwork',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'fields' => 'ids',
+        'no_found_rows' => true,
+        'tax_query' => $tax_query,
+    ]);
 
-    return $clauses;
+    return array_values(array_unique(array_map('intval', [...$ids, ...$ids_from_terms])));
 }
 
+add_filter('query_vars', function (array $vars): array {
+    $vars[] = 'artwork_search';
+
+    return $vars;
+});
+
 /**
- * On /inventar/, narrow the main artwork query when filter query params are present.
+ * Inventar archive: tax filters use core parse_tax_query (taxonomy query_var). Clear is_tax so
+ * archive-artwork and inventar body/nav context win over taxonomy template conditionals.
  */
 add_action('pre_get_posts', function (\WP_Query $query) {
     if (is_admin() || ! $query->is_main_query()) {
@@ -144,9 +210,27 @@ add_action('pre_get_posts', function (\WP_Query $query) {
         return;
     }
 
-    $tax_query = artwork_inventar_tax_query_from_request();
+    $query->is_tax = false;
+});
 
-    if ($tax_query !== []) {
-        $query->set('tax_query', $tax_query);
+/**
+ * Inventar archive: ?artwork_search= narrows the main query (meta + taxonomy term names).
+ */
+add_action('pre_get_posts', function (\WP_Query $query) {
+    if (is_admin() || ! $query->is_main_query()) {
+        return;
     }
+
+    if (! $query->is_post_type_archive('artwork')) {
+        return;
+    }
+
+    $search = artwork_inventar_search_from_request();
+
+    if ($search === '') {
+        return;
+    }
+
+    $ids = artwork_inventar_search_post_ids($search);
+    $query->set('post__in', $ids !== [] ? $ids : [0]);
 });

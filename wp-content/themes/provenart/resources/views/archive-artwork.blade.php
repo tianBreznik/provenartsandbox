@@ -2,9 +2,9 @@
 
 @section('content')
   <div class="w-full">
-    <h1 class="text-3xl font-semibold text-provenart-ink mb-6">Inventar</h1>
-    <div class="grid grid-cols-2">
-      <div class="p-1.5">
+    <h1 class="text-3xl font-semibold text-provenart-ink mb-6 pl-2">Inventar</h1>
+    <div class="grid grid-cols-2 pl-2">
+      <div class="py-1.5">
         <p>Inventar je seznam slik, ki so bile med letoma 1945 in 1951 hranjene in evidentirane v Federalnem zbirnem centru v Ljubljani.</p>
         <p class="mt-8">
           <a
@@ -15,7 +15,7 @@
           </a>
         </p>
       </div>
-      <div class="p-1.5">
+      <div class="py-1.5">
         <p>V katalogu so posamezne slike na podlagi dosedanjih raziskav in analiz virov natančneje predstavljene.</p>
         <p class="mt-8">
           <a
@@ -38,13 +38,13 @@
       <div class="overflow-x-auto">
         <table class="artwork-archive-table w-full min-w-[48rem] text-sm text-provenart-ink">
           <thead>
-            <tr class="text-provenart-muted text-xs sm:text-sm">
-              <th scope="col">{{ get_field_object('inv_nr_fzc')['label'] ?? 'inventarna številka' }}</th>
-              <th scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
-              <th scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
-              <th scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
-              <th scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
-              <th scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
+            <tr class="text-provenart-ink text-xs uppercase font-mono">
+              <th class="font-extrabold" scope="col">{{ get_field_object('inv_nr_fzc')['label'] ?? 'inventarna številka' }}</th>
+              <th class="font-bold" scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
+              <th class="font-bold" scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
+              <th class="font-bold" scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
+              <th class="font-bold" scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
+              <th class="font-bold" scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
             </tr>
           </thead>
           <tbody>

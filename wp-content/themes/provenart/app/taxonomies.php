@@ -15,8 +15,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        // false: ?technique[]=… on /inventar/ is our filter, not a taxonomy archive query.
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'ikonografije',
             'with_front' => false,
@@ -34,7 +33,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'sedanja_hranisca',
             'with_front' => false,
@@ -52,7 +51,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'tehnike',
             'with_front' => false,
@@ -70,7 +69,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'material',
             'with_front' => false,
@@ -88,7 +87,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'oddano_za',
             'with_front' => false,
@@ -106,7 +105,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'namenjeno_za',
             'with_front' => false,
@@ -124,7 +123,7 @@ add_action('init', function() {
         'show_ui' => true,
         'show_in_rest' => false,
         'show_in_nav_menus' => false,
-        'query_var' => false,
+        'query_var' => true,
         'rewrite' => [
             'slug' => 'fzc_skladisce',
             'with_front' => false,
