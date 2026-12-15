@@ -96,7 +96,8 @@
     margin-inline: auto;
   }
 
-  body.blog {
+  body.blog,
+  body.single-post {
     background-color: var(--color-nav-aktivnosti);
   }
 
