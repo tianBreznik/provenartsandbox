@@ -14,9 +14,9 @@
         <span aria-hidden="true">↓</span>
       </summary>
 
-      <div class="inventar-filter-panel">
+      <div class="inventar-filter-panel bg-black">
         @foreach ($field['terms'] as $term)
-          <label class="inventar-filter-option">
+          <label class="inventar-filter-option bg-black text-filter-archive">
             <input
               type="checkbox"
               name="{{ $field['taxonomy'] }}[]"

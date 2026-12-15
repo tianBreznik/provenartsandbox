@@ -23,9 +23,20 @@
   --artwork-archive-row-top-shadow: 0 -0.15rem 0.25rem oklch(0.22 0.02 260 / 0.14);
   --artwork-archive-row-height-katalog: 6.5rem;
   --artwork-archive-row-height-compact: calc(var(--artwork-archive-row-height-katalog) * 3 / 5);
+  --color-filter-archive: rgb(193, 226, 199);
 }
 
 @layer components {
+  #app {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  #app .content-info {
+    margin-top: auto;
+  }
+
   .nav-primary .nav > li:nth-child(1) > a {
     background-color: var(--color-nav-inventar);
     color: var(--color-provenart-ink);
@@ -219,8 +230,33 @@
     cursor: pointer;
   }
 
+  .inventar-filter-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+    border: 1px solid var(--color-filter-archive);
+    border-radius: 2.25px;
+    background: #000;
+    cursor: pointer;
+  }
+
+  .inventar-filter-option input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.25 6.25 4.75 8.75 9.75 3.25' stroke='%23fff' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 0.65rem;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .inventar-filter-option input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-artwork-link-border);
+    outline-offset: 2px;
+  }
+
   .inventar-filter-option:hover {
-    background: oklch(0.97 0.01 260);
+    background: black;
   }
 
 }
