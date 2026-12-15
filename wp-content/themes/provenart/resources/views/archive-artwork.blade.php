@@ -40,11 +40,11 @@
           <thead>
             <tr class="text-provenart-ink text-xs uppercase font-mono">
               <th class="font-extrabold" scope="col">{{ get_field_object('inv_nr_fzc')['label'] ?? 'inventarna številka' }}</th>
-              <th class="font-bold" scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
-              <th class="font-bold" scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
-              <th class="font-bold" scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
-              <th class="font-bold" scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
-              <th class="font-bold" scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
+              <th class="font-extrabold" scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
+              <th class="font-extrabold" scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
+              <th class="font-extrabold" scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
+              <th class="font-extrabold" scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
+              <th class="font-extrabold" scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
             </tr>
           </thead>
           <tbody>

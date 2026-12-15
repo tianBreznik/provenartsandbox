@@ -1,3 +1,4 @@
+@import "@fontsource/reddit-mono/400.css";
 @import "tailwindcss" theme(static);
 
 @source "../../app/**/*.php";
@@ -6,6 +7,7 @@
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-provenart-ink: oklch(0.22 0.02 260);
   --color-provenart-muted: oklch(0.5 0.02 260);
   --color-provenart-surface: oklch(0.29 0.089 139.974);
@@ -17,14 +19,15 @@
   --color-row-background: #d8f1dc;
   --color-row-border: #c1e2c7;
   --nav-primary-tab-margin-inactive: 0.375rem;
-  --nav-primary-tab-padding-raised: 0.75rem;
-  --nav-primary-tab-min-width: 7.5rem;
+  --nav-primary-tab-padding-block: 0.5rem;
+  --nav-primary-tab-padding-raised: 0.875rem;
+  --nav-primary-tab-min-width: 10.5rem;
   --artwork-archive-row-overlap: 0.625rem;
   --artwork-archive-row-top-shadow: 0 -0.15rem 0.25rem oklch(0.22 0.02 260 / 0.14);
   --artwork-archive-row-height-katalog: 6.5rem;
   --artwork-archive-row-height-compact: calc(var(--artwork-archive-row-height-katalog) * 3 / 5);
   --color-filter-archive: rgb(193, 226, 199);
-  --archive-field-font: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --archive-field-font: "Reddit Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer components {
@@ -57,9 +60,10 @@
     min-width: var(--nav-primary-tab-min-width);
     justify-content: flex-end;
     text-align: right;
-    padding-block-start: 0.375rem;
-    padding-block-end: 0.375rem;
+    padding-block-start: var(--nav-primary-tab-padding-block);
+    padding-block-end: var(--nav-primary-tab-padding-block);
     margin-block-start: var(--nav-primary-tab-margin-inactive);
+    font-weight: normal;
   }
 
   .nav-primary .menu-item.current-menu-item > a,
