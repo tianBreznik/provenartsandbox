@@ -101,6 +101,63 @@
     background-color: var(--color-nav-aktivnosti);
   }
 
+  .post-list__heading--zadnje-aktivnosti {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-left: -6rem;
+    color: var(--color-provenart-ink);
+  }
+
+  .post-list__heading--aktivnosti {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    margin-left: -6rem;
+    color: var(--color-provenart-ink);
+  }
+
+  .post-list__heading--zadnje-aktivnosti {
+    margin-left: 0;
+  }
+
+  .front-zadnje-aktivnosti {
+    width: 96%;
+    max-width: none;
+    margin-inline: auto;
+    padding-bottom: 4rem;
+  }
+
+  .front-zadnje-aktivnosti__more {
+    margin: 2rem 0 0;
+    font-weight: 700;
+  }
+
+  .front-zadnje-aktivnosti__more a {
+    color: var(--color-provenart-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .front-zadnje-aktivnosti .post-list__inner {
+    @media (min-width: 48rem) {
+      grid-template-columns: 8.5rem minmax(0, 1fr) 26rem;
+      column-gap: 2.75rem;
+    }
+  }
+
+  .front-zadnje-aktivnosti .post-list__media {
+    max-width: 26rem;
+  }
+
+  .front-zadnje-aktivnosti .post-list__title {
+    max-width: none;
+  }
+
   body.o-projektu,
   body.post-type-archive-research_result {
     background-color: var(--color-nav-projektu);
