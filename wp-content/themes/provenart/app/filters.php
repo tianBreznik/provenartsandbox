@@ -234,3 +234,38 @@ add_action('pre_get_posts', function (\WP_Query $query) {
     $ids = artwork_inventar_search_post_ids($search);
     $query->set('post__in', $ids !== [] ? $ids : [0]);
 });
+
+add_filter('body_class', function (array $classes): array {
+    if (is_page('o-projektu')) {
+        $classes[] = 'o-projektu';
+        $classes[] = 'page-o-projektu';
+    }
+
+    return $classes;
+});
+
+add_action('pre_get_posts', function (\WP_Query $query): void {
+    if (is_admin() || ! $query->is_main_query()) {
+        return;
+    }
+
+    if (! $query->is_post_type_archive('research_result')) {
+        return;
+    }
+
+    $slug = isset($_GET['research_category'])
+        ? sanitize_title(wp_unslash((string) $_GET['research_category']))
+        : '';
+
+    if ($slug === '') {
+        return;
+    }
+
+    $query->set('tax_query', [
+        [
+            'taxonomy' => 'research_category',
+            'field' => 'slug',
+            'terms' => [$slug],
+        ],
+    ]);
+});
