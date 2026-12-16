@@ -11,11 +11,11 @@
             {!! __('Sorry, no results were found.', 'sage') !!}
           </x-alert>
         @else
-          <div class="divide-y divide-provenart-muted/30 border-t border-provenart-muted/30">
+          <ul class="research-output-list" role="list">
             @while(have_posts()) @php(the_post())
-              @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
+              @include('partials.content-research_result')
             @endwhile
-          </div>
+          </ul>
         @endif
       </div>
 
