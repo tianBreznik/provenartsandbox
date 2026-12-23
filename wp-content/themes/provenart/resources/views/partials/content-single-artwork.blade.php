@@ -1,4 +1,4 @@
-<article @php(post_class('h-entry max-w-3xl mx-auto px-4 py-8'))>
+<article @php(post_class('h-entry w-full max-w-3xl mx-auto px-4 py-8'))>
   <header class="mb-8 pb-6">
     <p class="text-xl tracking-wide text-provenart-muted mb-2">Katalog</p>
     <h1 class="p-name text-3xl font-semibold text-provenart-ink">
@@ -9,7 +9,7 @@
         <li class="inline-flex">
           <a
             href="{{ esc_url($url) }}"
-            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-green-950"
+            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -21,7 +21,7 @@
         <li class="inline-flex">
           <a
             href="{{ esc_url($url) }}"
-            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-green-950"
+            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
             target="_blank"
             rel="noopener noreferrer"
           >

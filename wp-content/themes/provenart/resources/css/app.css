@@ -13,8 +13,8 @@
   --color-provenart-ink: oklch(0.22 0.02 260);
   --color-provenart-muted: oklch(0.5 0.02 260);
   --color-provenart-surface: oklch(0.29 0.089 139.974);
-  --color-artwork-link-bg: #bae388;
-  --color-artwork-link-border: #3c7c00;
+  --color-artwork-link-bg: black;
+  --color-artwork-link-border: black;
   --color-nav-inventar: #edfbef;
   --color-nav-aktivnosti: #f5f69b;
   --color-nav-projektu: #ccce5a;
