@@ -30,32 +30,34 @@
 
     @include('partials.artwork-inventar-filters')
 
-    @if (! have_posts())
-      <x-alert type="warning">
-        {!! __('Sorry, no results were found.', 'sage') !!}
-      </x-alert>
-    @else
-      <div class="overflow-x-auto">
-        <table class="artwork-archive-table w-full min-w-[48rem] text-sm text-provenart-ink">
-          <thead>
-            <tr class="text-provenart-ink text-xs uppercase font-mono">
-              <th class="font-extrabold" scope="col">{{ get_field_object('inv_nr_fzc')['label'] ?? 'inventarna številka' }}</th>
-              <th class="font-extrabold" scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
-              <th class="font-extrabold" scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
-              <th class="font-extrabold" scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
-              <th class="font-extrabold" scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
-              <th class="font-extrabold" scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @while(have_posts()) @php(the_post())
-              @include('partials.content-artwork')
-            @endwhile
-          </tbody>
-        </table>
-      </div>
-    @endif
+    <div id="inventar-results" aria-live="polite">
+      @if (! have_posts())
+        <x-alert type="warning">
+          {!! __('Sorry, no results were found.', 'sage') !!}
+        </x-alert>
+      @else
+        <div class="overflow-x-auto">
+          <table class="artwork-archive-table w-full min-w-[48rem] text-sm text-provenart-ink">
+            <thead>
+              <tr class="text-provenart-ink text-xs uppercase font-mono">
+                <th class="font-extrabold" scope="col">{{ get_field_object('inv_nr_fzc')['label'] ?? 'inventarna številka' }}</th>
+                <th class="font-extrabold" scope="col">{{ get_field_object('description')['label'] ?? 'opis' }}</th>
+                <th class="font-extrabold" scope="col">{{ get_field_object('author')['label'] ?? 'avtor' }}</th>
+                <th class="font-extrabold" scope="col">{{ get_field_object('measurements')['label'] ?? 'mere' }}</th>
+                <th class="font-extrabold" scope="col">{{ get_field_object('dating')['label'] ?? 'datacija' }}</th>
+                <th class="font-extrabold" scope="col">{{ (get_field_object('provenance') ?: [])['label'] ?? 'provenienca' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @while(have_posts()) @php(the_post())
+                @include('partials.content-artwork')
+              @endwhile
+            </tbody>
+          </table>
+        </div>
+      @endif
 
-    @include('partials.archive-pagination')
+      @include('partials.archive-pagination')
+    </div>
   </div>
 @endsection

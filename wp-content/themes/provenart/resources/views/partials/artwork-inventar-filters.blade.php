@@ -2,6 +2,7 @@
   method="get"
   role="search"
   class="inventar-filters flex flex-wrap items-center gap-3 mb-8 pt-6 pl-2"
+  data-inventar-live-form
   aria-label="{{ esc_attr__('Filtri inventarja', 'sage') }}"
   action="{{ esc_url(get_post_type_archive_link('artwork')) }}"
 >
