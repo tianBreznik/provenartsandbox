@@ -16,6 +16,8 @@
               @include('partials.content-research_result')
             @endwhile
           </ul>
+
+          @include('partials.archive-pagination')
         @endif
       </div>
 

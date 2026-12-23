@@ -11,12 +11,5 @@
     @endwhile
   </ul>
 
-  @if ($pagination = paginate_links([
-    'prev_text' => __('Prejšnja', 'sage'),
-    'next_text' => __('Naprej', 'sage'),
-  ]))
-    <nav class="mt-8" aria-label="{{ esc_attr__('Navigacija po straneh', 'sage') }}">
-      {!! $pagination !!}
-    </nav>
-  @endif
+  @include('partials.archive-pagination')
 @endsection

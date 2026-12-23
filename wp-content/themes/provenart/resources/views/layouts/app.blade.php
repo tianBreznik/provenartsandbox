@@ -29,7 +29,7 @@
           </aside>
         </div>
       @else
-        <main id="main" class="main w-full font-sans text-provenart-ink bg-transparent antialiased px-0 py-9">
+        <main id="main" class="main font-sans text-provenart-ink bg-transparent antialiased px-0 py-9">
           @yield('content')
         </main>
       @endif

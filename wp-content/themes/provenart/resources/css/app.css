@@ -100,6 +100,18 @@
     margin-inline: auto;
   }
 
+  body.blog #main {
+    width: 75%;
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  body.single-artwork #main {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+  }
+
   body.blog,
   body.single-post {
     background-color: var(--color-nav-aktivnosti);

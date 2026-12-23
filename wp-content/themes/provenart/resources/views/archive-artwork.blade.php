@@ -56,6 +56,6 @@
       </div>
     @endif
 
-    {!! get_the_posts_navigation() !!}
+    @include('partials.archive-pagination')
   </div>
 @endsection
