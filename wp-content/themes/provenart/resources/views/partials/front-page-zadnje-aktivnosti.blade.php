@@ -12,12 +12,18 @@
 @endphp
 
 <section class="front-zadnje-aktivnosti" aria-labelledby="zadnje-aktivnosti-heading">
-  @include('partials.post-list', [
-    'postListQuery' => $postListQuery,
-    'postListContext' => 'front',
-    'postListTitle' => __('Zadnje aktivnosti', 'sage'),
-    'postListHeadingId' => 'zadnje-aktivnosti-heading',
-  ])
+  <h2 id="zadnje-aktivnosti-heading" class="post-list__heading--zadnje-aktivnosti">
+    {{ __('Zadnje aktivnosti', 'sage') }}
+  </h2>
+
+  <ul class="post-list m-0 list-none border-b border-provenart-ink pt-12">
+    @while ($postListQuery->have_posts())
+      @php($postListQuery->the_post())
+      @include('partials.post-list-item')
+    @endwhile
+  </ul>
+
+  @php(wp_reset_postdata())
 
   @if ($aktivnostiArchiveUrl)
     <p class="front-zadnje-aktivnosti__more">

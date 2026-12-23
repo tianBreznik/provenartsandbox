@@ -58,43 +58,6 @@ function artwork_inventar_filters(): array
 }
 
 /**
- * Term slugs the visitor chose for one taxonomy, e.g. ?material[]=baker&material[]=papir.
- *
- * @return list<string>
- */
-function artwork_inventar_selected_slugs(string $taxonomy): array
-{
-    $object = get_taxonomy($taxonomy);
-
-    if (! $object instanceof \WP_Taxonomy || ! $object->query_var) {
-        return [];
-    }
-
-    $key = is_string($object->query_var) ? $object->query_var : $taxonomy;
-
-    if (! isset($_GET[$key])) {
-        return [];
-    }
-
-    $raw = wp_unslash($_GET[$key]);
-    $values = is_array($raw) ? $raw : [$raw];
-
-    return array_values(array_filter(array_map('sanitize_title', $values)));
-}
-
-/**
- * Inventar search string from ?artwork_search= (same param as the reference inventar UI).
- */
-function artwork_inventar_search_from_request(): string
-{
-    if (! isset($_GET['artwork_search'])) {
-        return '';
-    }
-
-    return sanitize_text_field(wp_unslash((string) $_GET['artwork_search']));
-}
-
-/**
  * Core WP_Query meta_query: OR match across inventar ACF meta keys (stored as post meta).
  *
  * @return list<array<string, mixed>>
@@ -225,7 +188,7 @@ add_action('pre_get_posts', function (\WP_Query $query) {
         return;
     }
 
-    $search = artwork_inventar_search_from_request();
+    $search = sanitize_text_field(wp_unslash($query->get('artwork_search')));
 
     if ($search === '') {
         return;
@@ -242,30 +205,4 @@ add_filter('body_class', function (array $classes): array {
     }
 
     return $classes;
-});
-
-add_action('pre_get_posts', function (\WP_Query $query): void {
-    if (is_admin() || ! $query->is_main_query()) {
-        return;
-    }
-
-    if (! $query->is_post_type_archive('research_result')) {
-        return;
-    }
-
-    $slug = isset($_GET['research_category'])
-        ? sanitize_title(wp_unslash((string) $_GET['research_category']))
-        : '';
-
-    if ($slug === '') {
-        return;
-    }
-
-    $query->set('tax_query', [
-        [
-            'taxonomy' => 'research_category',
-            'field' => 'slug',
-            'terms' => [$slug],
-        ],
-    ]);
 });

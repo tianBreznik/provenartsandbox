@@ -12,14 +12,14 @@
       name="artwork_search"
       class="inventar-filter-search-input"
       placeholder="{{ esc_attr_x('Poišči …', 'placeholder', 'sage') }}"
-      value="{{ esc_attr(\App\artwork_inventar_search_from_request()) }}"
+      value="{{ wp_unslash(get_query_var('artwork_search')) }}"
       autocomplete="off"
     />
   </label>
 
   @foreach (\App\artwork_inventar_filters() as $field)
     @php
-      $selected = \App\artwork_inventar_selected_slugs($field['taxonomy']);
+      $selected = (array) get_query_var($field['taxonomy']);
     @endphp
 
     <details class="inventar-filter">
