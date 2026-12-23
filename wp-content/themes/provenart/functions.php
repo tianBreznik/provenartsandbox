@@ -57,7 +57,7 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters', 'post-types', 'taxonomies'])
+collect(['setup', 'filters', 'post-types', 'taxonomies', 'o-projektu-defaults'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(

@@ -161,22 +161,6 @@ add_filter('query_vars', function (array $vars): array {
 });
 
 /**
- * Inventar archive: tax filters use core parse_tax_query (taxonomy query_var). Clear is_tax so
- * archive-artwork and inventar body/nav context win over taxonomy template conditionals.
- */
-add_action('pre_get_posts', function (\WP_Query $query) {
-    if (is_admin() || ! $query->is_main_query()) {
-        return;
-    }
-
-    if (! $query->is_post_type_archive('artwork')) {
-        return;
-    }
-
-    $query->is_tax = false;
-});
-
-/**
  * Inventar archive: ?artwork_search= narrows the main query (meta + taxonomy term names).
  */
 add_action('pre_get_posts', function (\WP_Query $query) {
@@ -198,11 +182,4 @@ add_action('pre_get_posts', function (\WP_Query $query) {
     $query->set('post__in', $ids !== [] ? $ids : [0]);
 });
 
-add_filter('body_class', function (array $classes): array {
-    if (is_page('o-projektu')) {
-        $classes[] = 'o-projektu';
-        $classes[] = 'page-o-projektu';
-    }
 
-    return $classes;
-});
