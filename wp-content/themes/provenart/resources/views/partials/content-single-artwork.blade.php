@@ -9,7 +9,7 @@
         <li class="inline-flex">
           <a
             href="{{ esc_url($url) }}"
-            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
+            class="provenart-btn-hover-scale inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -21,7 +21,7 @@
         <li class="inline-flex">
           <a
             href="{{ esc_url($url) }}"
-            class="inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
+            class="provenart-btn-hover-scale inline-flex shrink-0 rounded-lg border-2 border-artwork-link-border bg-artwork-link-bg px-3 py-1.5 text-sm font-medium text-white"
             target="_blank"
             rel="noopener noreferrer"
           >

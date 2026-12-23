@@ -44,6 +44,20 @@
     margin-top: auto;
   }
 
+  .provenart-btn-hover-scale {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .provenart-btn-hover-scale:is(:hover, :focus-visible) {
+      transform: scale(1.03);
+    }
+  }
+
   .nav-primary .nav > li:nth-child(1) > a {
     background-color: var(--color-nav-inventar);
     color: var(--color-provenart-ink);
@@ -520,10 +534,13 @@
     font-weight: 400;
     line-height: 1.1;
     text-decoration: none;
+    transition: transform 0.2s ease;
   }
 
-  .o-projektu-region .o-projektu-button:hover {
-    opacity: 0.9;
+  @media (prefers-reduced-motion: no-preference) {
+    .o-projektu-region .o-projektu-button:is(:hover, :focus-visible) {
+      transform: scale(1.03);
+    }
   }
 
   .o-projektu-region .o-projektu-aside__section {
@@ -585,6 +602,15 @@
 
   .o-projektu-region .o-projektu-aside__logo--zrc-mark {
     max-inline-size: min(100%, 10.375rem);
+  }
+
+  body.post-type-archive-research_result .research-archive-back {
+    margin: 0 0 clamp(1.5rem, 1.2rem + 0.75vw, 2.5rem);
+  }
+
+  body.post-type-archive-research_result .research-archive-back__link {
+    margin-top: 0;
+    gap: 0.5ch;
   }
 
   body.post-type-archive-research_result .research-category-filter {
@@ -725,10 +751,13 @@
     line-height: 1.1;
     text-decoration: none;
     cursor: pointer;
+    transition: transform 0.2s ease;
   }
 
-  body.post-type-archive-research_result .research-output-button:hover {
-    opacity: 0.92;
+  @media (prefers-reduced-motion: no-preference) {
+    body.post-type-archive-research_result .research-output-button:is(:hover, :focus-visible) {
+      transform: scale(1.03);
+    }
   }
 
   body.post-type-archive-research_result .research-output-button--primary {
@@ -793,7 +822,7 @@
   .artwork-archive-table tbody tr:not(:first-child) {
     margin-top: calc(-1 * var(--artwork-archive-row-overlap));
     z-index: 1;
-    filter: drop-shadow(var(--artwork-archive-row-top-shadow));
+    box-shadow: var(--artwork-archive-row-top-shadow);
   }
 
   .artwork-archive-table tbody tr td {

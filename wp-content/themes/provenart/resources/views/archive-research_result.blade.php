@@ -4,6 +4,13 @@
   <div class="o-projektu-region">
     <div class="o-projektu-layout" data-direction="rtl">
       <div class="o-projektu-prose">
+        <nav class="research-archive-back" aria-label="{{ esc_attr__('Navigacija', 'sage') }}">
+          <a href="{{ esc_url(home_url('/o-projektu/')) }}" class="o-projektu-button research-archive-back__link">
+            <span aria-hidden="true">←</span>
+            {{ __('O projektu', 'sage') }}
+          </a>
+        </nav>
+
         <h1 class="o-projektu-prose__title">{{ __('Raziskovalni rezultati', 'sage') }}</h1>
 
         @if (! have_posts())

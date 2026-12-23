@@ -11,7 +11,7 @@
   <td class="align-top break-words">
     <p class="mb-2">{{ get_field('provenance') }}</p>
     @if (get_field('publishable'))
-      <a href="{{ get_permalink() }}" class="hover:text-provenart-muted shrink-0 rounded-lg bg-black px-3 py-1 my-3 text-xs font-medium text-amber-50">
+      <a href="{{ get_permalink() }}" class="provenart-btn-hover-scale inline-flex shrink-0 rounded-lg bg-black px-3 py-1 my-3 text-xs font-medium text-amber-50">
         Katalog
       </a>
     @endif

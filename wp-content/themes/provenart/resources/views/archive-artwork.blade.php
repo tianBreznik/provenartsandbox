@@ -9,7 +9,7 @@
         <p class="mt-8">
           <a
             href="{{ esc_url(get_post_type_archive_link('research_result')) }}"
-            class="inline-flex rounded-lg bg-black px-3 py-1.5 text-sm text-white font-medium hover:opacity-90"
+            class="provenart-btn-hover-scale inline-flex rounded-lg bg-black px-3 py-1.5 text-sm text-white font-medium"
           >
             Več o inventarju
           </a>
@@ -20,7 +20,7 @@
         <p class="mt-8">
           <a
             href="{{ esc_url(get_post_type_archive_link('research_result')) }}"
-            class="inline-flex rounded-lg bg-black px-3 py-1.5 text-sm text-amber-50 font-medium hover:opacity-90"
+            class="provenart-btn-hover-scale inline-flex rounded-lg bg-black px-3 py-1.5 text-sm text-amber-50 font-medium"
           >
             Več o katalogu
           </a>
